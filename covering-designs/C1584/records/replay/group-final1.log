@@ -1,0 +1,8 @@
+{'modules': 566, 'groups': 130, 'pending': 0, 'constants': 4269, 'auxiliary': 30, 'start': 1798082018.9617245, 'end': 1798098109.116734, 'max_rss_kib': 8276412, 'wall_s': 34110.495, 'user_s': 30186.664, 'sys_s': 3837.663}
+output /workspace/scratch/c1584/clean/audit-nrm9_6ct/final-xc45v5t4
+start lean -j1 -s131072 --root=../benchmark -o /workspace/scratch/c1584/clean/audit-nrm9_6ct/final-xc45v5t4/C1584Expected.olean ../benchmark/C1584Expected.lean
+start result lean -j1 -s131072 --run /workspace/scratch/c1584/clean/audit-nrm9_6ct/final-xc45v5t4/ResultAudit.lean /workspace/scratch/c1584/clean/audit-nrm9_6ct/check.json
+result {'start': 1798098124.8992722, 'end': 1798098140.8505392, 'command': ['lean', '-j1', '-s131072', '--run', '/workspace/scratch/c1584/clean/audit-nrm9_6ct/final-xc45v5t4/ResultAudit.lean', '/workspace/scratch/c1584/clean/audit-nrm9_6ct/check.json'], 'wall_s': 15.951267004013062, 'user_s': 7.246936, 'sys_s': 8.633785, 'max_rss_kib': 2732988, 'exit': 0, 'stdout': '2f7025684480c121d3a3179d7bbd8690863340a1c738b1851ec2a8d653ebb5f4', 'stderr': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+Passed exact types and axiom walk 566 modules 4035 distinct names, 30 auxiliaries
+{'modules': 566, 'groups': 130, 'pending': 0, 'constants': 4269, 'auxiliary': 30, 'start': 1798082018.9617245, 'end': 1798098109.116734, 'max_rss_kib': 8276412, 'wall_s': 34110.495, 'user_s': 30186.664, 'sys_s': 3837.663}
+Complete grouped kernel replay, exact types, axiom and integrity checks passed /workspace/scratch/c1584/clean/audit-nrm9_6ct/final-xc45v5t4

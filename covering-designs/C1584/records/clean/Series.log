@@ -1,0 +1,6 @@
+'C1584.Geo.Search.evidence' depends on axioms: [propext]
+'C1584.Geo.Search.remaining' depends on axioms: [propext]
+C1584.Geo.fitsThree_if_remaining (h : pending completed) : FitsThree
+'C1584.Geo.fitsThree_if_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+C1584.Geo.fitsThree_complete : FitsThree
+'C1584.Geo.fitsThree_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

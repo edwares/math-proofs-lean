@@ -1,0 +1,28 @@
+[
+  {
+    "id": "lower30",
+    "statementModule": "LeapsInBounds.Statements.CoveringDesign",
+    "statement": "LeapsInBounds.CoveringDesign.LowerBound",
+    "args": [
+      15,
+      8,
+      4,
+      30
+    ],
+    "proofModule": "LeapsInBounds.Proofs.Geo.Result",
+    "theorem": "C1584.Geo.lower30"
+  },
+  {
+    "id": "upper30",
+    "statementModule": "LeapsInBounds.Statements.CoveringDesign",
+    "statement": "LeapsInBounds.CoveringDesign.UpperBound",
+    "args": [
+      15,
+      8,
+      4,
+      30
+    ],
+    "proofModule": "LeapsInBounds.Proofs.Geo.Result",
+    "theorem": "C1584.Geo.upper30"
+  }
+]

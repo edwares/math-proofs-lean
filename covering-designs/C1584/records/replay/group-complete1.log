@@ -1,0 +1,2 @@
+{'modules': 566, 'groups': 130, 'pending': 0, 'constants': 4269, 'auxiliary': 30, 'start': 1798082018.9617245, 'end': 1798098109.116734, 'max_rss_kib': 8276412, 'wall_s': 34110.495, 'user_s': 30186.664, 'sys_s': 3837.663}
+All groups covered with checked predecessor receipts. Run the final audit.

@@ -9,6 +9,7 @@ A covering design on $v$ points consists of blocks of size $k$ such that each se
 | Exact value | Lean statement | Proof | Details |
 |---|---|---|---|
 | **C(14,8,4) = 24** | [Challenge](https://github.com/edwares/math-proofs-lean/blob/3672812269d3599c38a43ef4f5851eb035008a88/C1484/Challenge.lean) | [Solution](https://github.com/edwares/math-proofs-lean/blob/3672812269d3599c38a43ef4f5851eb035008a88/C1484/Solution.lean) | [Hexagon 2612.05802v1](https://hexagonmath.org/2612.05802v1) · [Accepted certificate](https://github.com/daniel-munro/leaps-in-bounds/blob/301635b7f405acbd52ab9a61d1775a3a660068c5/certificates/covering-design/covering-design-14-8-4-lower-24.yml) |
+| **C(15,8,4) = 30** | [Statement](covering-designs/C1584/formal/LeapsInBounds/Statements/CoveringDesign.lean) | [Exact proof](covering-designs/C1584/formal/LeapsInBounds/Proofs/Geo/Result.lean) | [Reproduction and evidence](covering-designs/C1584/README.md) · [Hexagon 2612.05838v1](https://hexagonmath.org/2612.05838v1) |
 | **C(17,9,4) = 28** | [Challenge](covering-designs/C1794/Challenge.lean) | [Solution](covering-designs/C1794/Solution.lean) | [Hexagon 2612.05816v1](https://hexagonmath.org/2612.05816v1) |
 | **C(2k−1,k,3)** = 13 for 7 ≤ k ≤ 9 and 14 for k ≥ 10 | [Statement check](covering-designs/TripleCoverings/Audit.lean) | [Family](covering-designs/TripleCoverings/TripleCover/Family.lean) | [Proof outline and verification](covering-designs/TripleCoverings/README.md) |
 | **C(2k−1,k,4) = 30** for k ≥ 16 and k mod 8 ∈ {0,1,5,7} | [Statement checks](covering-designs/ThirtyBlocks/checks/Expected.lean) | [QuadThirty](covering-designs/ThirtyBlocks/lean/LeapsInBounds/Proofs/QuadThirty.lean) | [Hexagon 2612.06762v1](https://hexagonmath.org/2612.06762v1) · [Zenodo v1.0](https://doi.org/10.5281/zenodo.25581730) |
@@ -25,6 +26,8 @@ Standalone proofs use separate Lake projects with pinned dependencies. Follow ea
   git checkout 3672812269d3599c38a43ef4f5851eb035008a88
   cd C1484 && LEAPS=1 EXPORTS=0 bash verify.sh
   ```
+
+- [C1584](covering-designs/C1584/README.md) proves the minimum is 30. The geometric proof passed a local grouped kernel replay in Lean 4.36.0 across 566 proof modules. The archived [final audit](covering-designs/C1584/records/replay/final/completed.json) covers both bounds and the minimum. [Leaps in Bounds #712](https://github.com/daniel-munro/leaps-in-bounds/pull/712) established the earlier lower bound of 29 only.
 
 - [C1794](covering-designs/C1794/README.md) includes a challenge file with one intentional placeholder for comparison. The proof builds independently of that file.
 - [TripleCoverings](covering-designs/TripleCoverings/README.md) proves the full family in Lean and includes separate Python checks of the finite computations.

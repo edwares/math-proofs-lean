@@ -1,0 +1,8 @@
+C1584.Geo.lower30 : LowerBound 15 8 4 30
+C1584.Geo.upper30 : UpperBound 15 8 4 30
+C1584.Geo.exact30 : LowerBound 15 8 4 30 ∧ UpperBound 15 8 4 30
+C1584.Geo.minimum30 : IsLeast {n | ∃ B, IsCovering 15 8 4 B ∧ B.card = n} 30
+'C1584.Geo.lower30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1584.Geo.upper30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1584.Geo.exact30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1584.Geo.minimum30' depends on axioms: [propext, Classical.choice, Quot.sound]

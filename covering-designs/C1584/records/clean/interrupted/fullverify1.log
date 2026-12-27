@@ -1,0 +1,19 @@
+start LeapsInBounds.Proofs.Geo.Progress2 log /workspace/scratch/c1584/clean/logs/LeapsInBounds.Proofs.Geo.Progress2.8e2mgwtr/lean.log
+LeapsInBounds.Proofs.Geo.Progress2 exit 0 wall 2.765 rss 1081496
+start LeapsInBounds.Proofs.Geo.Checkpoint log /workspace/scratch/c1584/clean/logs/LeapsInBounds.Proofs.Geo.Checkpoint.ukh_gk6o/lean.log
+LeapsInBounds.Proofs.Geo.Checkpoint exit 0 wall 2.748 rss 1095572
+start LeapsInBounds.Proofs.Geo.Result log /workspace/scratch/c1584/clean/logs/LeapsInBounds.Proofs.Geo.Result.n0_v8del/lean.log
+LeapsInBounds.Proofs.Geo.Result exit 0 wall 2.6 rss 1095508
+C1584.Geo.lower30 : LowerBound 15 8 4 30
+C1584.Geo.upper30 : UpperBound 15 8 4 30
+C1584.Geo.exact30 : LowerBound 15 8 4 30 ∧ UpperBound 15 8 4 30
+C1584.Geo.minimum30 : IsLeast {n | ∃ B, IsCovering 15 8 4 B ∧ B.card = n} 30
+'C1584.Geo.lower30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1584.Geo.upper30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1584.Geo.exact30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1584.Geo.minimum30' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+start preflight lean -j1 -s131072 --run /workspace/scratch/c1584/clean/audit-nrm9_6ct/Audit.lean /workspace/scratch/c1584/clean/audit-nrm9_6ct/check.json
+preflight {'start': 1798060036.4082675, 'end': 1798060050.882766, 'command': ['lean', '-j1', '-s131072', '--run', '/workspace/scratch/c1584/clean/audit-nrm9_6ct/Audit.lean', '/workspace/scratch/c1584/clean/audit-nrm9_6ct/check.json'], 'wall_s': 14.474498510360718, 'user_s': 6.056332, 'sys_s': 8.319786, 'max_rss_kib': 2725740, 'exit': 0, 'stdout': '82d30f763964c576f5c5c31cf9d47c0840be1901ba77271640a7a4ac5b34a144', 'stderr': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+clean build, exact statements and axiom audit passed /workspace/scratch/c1584/clean/audit-nrm9_6ct
+start upstream lean -j1 -s131072 --run ../upstream/check_lean.lean /workspace/scratch/c1584/clean/audit-nrm9_6ct/check.json

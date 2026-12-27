@@ -1,0 +1,17 @@
+{
+  "audit": "ce33d0daf44e988a14be49faa8f567cfffc16da084b2a2ab68e88cb42d65e802",
+  "checker": "671b5b0594e0d254be960607d185eff8048f878e5aa616d1b549fec0649978dd",
+  "command": [
+    "lean",
+    "-j1",
+    "-s131072",
+    "--root=../benchmark",
+    "-o",
+    "/workspace/scratch/c1584/clean/audit-nrm9_6ct/final-xc45v5t4/C1584Expected.olean",
+    "../benchmark/C1584Expected.lean"
+  ],
+  "object": "9c50d558ecb822b8071de3c48ad4cc051c29b932e5871cbf5c0a9e1360cdd9ef",
+  "source": "c225eb2b9a1ac6d7b1f33ae906fe2d549295dd0943d8af945ad7f7745cdd8b6d",
+  "spec": "3acb4f9f25840af2417ca07e26e1a39251bc91892dcfdc0c64f433412d73ab20",
+  "suffix": "da7c201d700f0b2cee077688d2ea81dd87cc52752ca31dd58b4b476c65c5d3ac"
+}
