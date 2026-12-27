@@ -1,0 +1,429 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Eric Dwares},pdftitle={The covering number C(14,6,3)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\title{The covering number $C(14,6,3)$}
+\author{Eric Dwares}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an independent computer-assisted proof that $C(14,6,3)=25$. In any covering of all triples on fourteen
+points by 24 six-sets, there would be two points of degree ten occurring
+together in exactly three blocks. Their links determine seventeen
+blocks. We reduce the possible pairs of links to 41 families and show
+by exhaustive search that none admits a completion by seven further blocks.
+\end{abstract}
+
+\section{Introduction}
+Write $C(v,k,t)$ for the minimum size of a family of $k$-subsets of a
+$v$-set such that every $t$-subset lies in some member of the family.
+We call the members \emph{blocks}. The upper bound $C(14,6,3)\leq 25$
+appears in Gordon, Kuperberg and Patashnik~\cite[Table~1]{gkp},
+who credit the 1983 \emph{Tables for Lotto systems}.
+The appendix gives a La Jolla Covering Repository construction~\cite{cover}.
+On December 27, 2026, \emph{Leaps in Bounds} still listed
+$24\le C(14,6,3)\le25$~\cite{leaps}. A Lean formalization of the
+exact value was posted on December 23 by junzhenl673-cloud and
+Dot~\cite{other}. We give an independent proof.
+
+\begin{theorem}\label{main}
+$C(14,6,3)=25$.
+\end{theorem}
+
+For a point $p$ of a covering $\calF$, its \emph{link} is
+$\calF_p=\{B\setminus\{p\}:p\in B\in\calF\}$. The link of a point
+in a triple covering is a pair covering. Gippini Requeijo~\cite{links}
+classifies links at a point of minimum degree. For $C(15,6,3)$,
+Deane-Mayer~\cite{dm} fixes a first link by rank and enumerates
+compatible links at a second point. The proof in~\cite{other} uses ranked links,
+third-point compatibility and weighted capacity bounds. Here we show
+that a putative 24-block covering has two minimum-degree points
+sharing exactly three blocks. These blocks partition the other twelve
+points after the pair is removed. This fixes the overlap before the
+search and leaves exactly seven blocks to place.
+
+\begin{lemma}\label{nine}
+A covering of the pairs on thirteen points by five-sets has at least ten blocks.
+\end{lemma}
+\begin{proof}
+Suppose nine blocks suffice, adding blocks if necessary. Call the blocks
+rows. Every point occurs in at least three rows to meet its twelve
+partners. Of the 45 incidences, only six exceed this minimum allocation.
+Thus at least seven points occur in exactly three rows.
+
+The \emph{support} of a point is the set of rows containing it. The support
+of a degree-three point meets the support of every other point exactly
+once, since its three rows have only twelve partner positions.
+If four degree-three supports contain the same row, their remainders
+outside it are disjoint. A three-element support missing that row
+cannot meet all four remainders. Thus all degree-three points would
+belong to that row, which has room for only five.
+
+Consequently each row belongs to at most three degree-three supports.
+Each such support meets at most $3\cdot 2=6$ others. Equality is
+necessary, so there are exactly seven such supports and every row
+they use belongs to three of them. An outside point must meet these
+seven supports once each, but each row it uses contributes either
+zero or three intersections. This is impossible.
+\end{proof}
+
+\section{A pair of minimum-degree points}
+Let $d(p)$ count the blocks through $p$ and let $\lambda(p,x)$ count
+those through both $p$ and $x$. By Lemma~\ref{nine}, $d(p)\geq 10$,
+so every covering has at least $\ceil{140/6}=24$ blocks.
+Suppose henceforth that $\calF$ consists of 24 distinct blocks. Then
+\begin{equation}\label{slack}
+ \sum_p (d(p)-10)=4 .
+\end{equation}
+Call a point \emph{minimum} if it has degree ten. Each pair occurs
+in at least three blocks, since each block supplies only four of its
+twelve partners. We call a pair \emph{low} if it occurs exactly three
+times. The three blocks on a low pair partition the other twelve
+points into four-sets after deletion of the pair.
+
+\begin{lemma}\label{five}
+A point has at most five low neighbors. If it has five, its degree
+is at least eleven. In the case of equality, each of its other eight
+neighbors occurs with it exactly five times.
+\end{lemma}
+\begin{proof}
+Fix $p$ and work in $\calF_p$. Let $m$ be the number of low neighbors
+of $p$, and let $r_i$ count them in row $i$. Each low neighbor has a
+three-element support $S$ meeting every other point's support exactly
+once. In particular,
+\begin{equation}\label{support}
+ \sum_{i\in S}(r_i-1)=m-1 .
+\end{equation}
+If some $r_i\geq4$, the disjoint-remainders argument in
+Lemma~\ref{nine} puts all $m$ low neighbors in that row. Hence $m\leq5$.
+Otherwise \eqref{support} gives $m\leq7$, and the divisibility
+argument of Lemma~\ref{nine} excludes seven.
+
+Suppose $m=6$. Each support has row multiplicities $(3,3,2)$.
+Counting incidences gives four rows of multiplicity three and three
+of multiplicity two. The six supports use all six pairs of the former
+rows, since no pair can be used twice. An outside point using $a$ rows
+of multiplicity three and $b$ of multiplicity two satisfies $3a+2b=6$.
+It cannot use two of the former rows, which share a low neighbor.
+All seven outside points must therefore use all three rows of
+multiplicity two, exceeding their capacity.
+
+Now let $m=5$ and suppose $r_i\leq3$ throughout. The support types
+are $(3,3,1)$ and $(3,2,2)$. If $n$ are of the first type, the number
+of rows of multiplicity three is $(5+n)/3$. Thus $n=1$ or $4$.
+Four would require four different pairs from just three rows.
+For $n=1$ the unique first-type support uses both rows of multiplicity
+three. These rows divide the remaining four supports into two groups
+of two. Each row of multiplicity two connects different groups, since
+supports in the same group already meet.
+
+An outside point using either row of multiplicity three meets the
+first-type support and one whole group. Any row meeting the other
+group would repeat an intersection. Thus all eight outside points
+must meet the first-type support in its singleton row, again impossible.
+
+It follows that when $m=5$ all five low neighbors share a row.
+The other ten indices in their supports are distinct. If there are
+exactly eleven rows, the common row is full and every outside point
+uses exactly one index from each of the five disjoint pairs.
+\end{proof}
+
+\begin{lemma}\label{roots}
+At least two low pairs have both endpoints minimum.
+\end{lemma}
+\begin{proof}
+In the graph $G$ of low pairs let $M$ be the minimum points of the covering
+and $H$ the remaining $h$ points. By \eqref{slack}, $h\leq4$.
+For $p\in M$, $\sum_{x\ne p}\lambda(p,x)=50$, so at least two
+multiplicities are three. Write $e$ for the number of edges within
+$M$ and $f$ for those between $M$ and $H$. Then
+\[
+ 2e+f=\sum_{p\in M}\deg_G(p)\geq 2|M|.
+\]
+If $h\leq3$, Lemma~\ref{five} gives $f\leq15$, hence $2e\geq22-15$.
+If $h=4$, every point in $H$ has covering degree eleven. When all
+have graph degree at most four, $2e\geq20-16$.
+
+Otherwise some $z\in H$ has five low neighbors. Its eight other
+multiplicities are five by Lemma~\ref{five}. A minimum point with
+graph degree two has all its other multiplicities equal to four,
+since $2\cdot3+11\cdot4=50$. It must therefore be adjacent to $z$.
+At most five minimum points have graph degree two, whence
+$2e\geq5\cdot2+5\cdot3-20=5$.
+\end{proof}
+
+\section{Classifying pairs of links}
+Choose a low pair $p,q$ in $M$ and another low neighbor $a$ of $p$.
+Writing juxtaposition for union, the three blocks on $p,q$ are
+\[
+ pqaX,\qquad pqB,\qquad pqC,
+ \qquad |X|=3,\quad |B|=|C|=4,
+\]
+where $X,B,C$ partition the points other than $p,q,a$.
+The remaining blocks on $p,a$ are $paU,paW$, where $U,W$ partition
+$B\cup C$ equally. Up to relabeling within $B,C$ and exchanging
+$U,W$, these five blocks are determined by
+$h=\min\{|U\cap B|,|W\cap B|\}\in\{0,1,2\}$.
+
+\begin{lemma}\label{zero}
+The case $h=0$ is impossible.
+\end{lemma}
+\begin{proof}
+In this case the five remaining rows of $\calF_p$ must cover all
+$3\cdot4+3\cdot4+4\cdot4=40$ cross pairs among $X,B,C$.
+A five-set with group sizes $x,y,z$ covers $xy+xz+yz\leq8$
+cross pairs, with equality only for permutations of $(1,2,2)$.
+Every row must attain equality and no cross pair can repeat.
+Each point of $X$ needs eight partners from $B\cup C$, receiving
+three or four per occurrence. This forces $4+4$, so each point of
+$X$ needs two rows in which it is the sole point of $X$. Six such
+rows would be needed.
+\end{proof}
+
+\subsection{Completing one link}
+The remaining rows avoid $q,a$. We choose five of the
+$\binom{11}{5}=462$ five-subsets of $X\cup B\cup C$.
+For each uncovered pair list the candidate rows containing it.
+Fix a row order. Pick an uncovered pair and partition completions by
+the first available row through that pair used by the completion.
+For a choice $R$, remove $R$ and every earlier row through the chosen
+pair from the pool, and delete the pairs covered by $R$. Earlier
+rows missing the chosen pair remain available. Each completion
+belongs to exactly one child by its first such row.
+
+With $k$ slots left, the sum of the $k$ largest individual coverage
+counts bounds the size of the union. Prune if this sum is insufficient
+or fewer than $k$ rows remain. If coverage finishes early, enumerate
+every increasing choice of the remaining rows. At zero slots accept
+exactly when no pair remains uncovered. This proves completeness by
+induction on $k$.
+
+As a check, a second method fixes the first three rows in increasing
+order. For a still uncovered pair, try each later row covering it,
+then intersect the candidate lists of the pairs still missing to
+find the other row. Both final rows must follow the first three and
+be distinct. If no pair remains, every allowed choice of the remaining
+rows is included. Sorting and deduplicating gives the same labeled
+lists. The counts for $h=1,2$ are $1{,}026$ and $4{,}416$, respectively.
+
+\subsection{The second link}
+Choose a low neighbor $b\ne p$ of $q$, possibly $b=a$. Exactly one
+of the three four-sets on $p,q$ contains $b$. Split the other two
+together into two unordered four-sets for the other blocks on $q,b$.
+Lemma~\ref{zero} at $q$ excludes the original split. For each $h$
+this gives $12(\binom{8}{4}/2-1)=408$ choices.
+
+Enumerate the permutations fixing $p,q,a$, permuting $X$, and
+preserving or exchanging $B,C$. Retain those preserving the five
+fixed blocks. For $h=1,2$ the group orders are 432 and 384, and
+the numbers of orbits are 22 and 19. The program reconstructs
+each orbit and checks that the orbits are disjoint and exhaust all
+408 choices in each case. A relabeling takes an arbitrary covering
+to one with a representative seed. No symmetry of the covering is
+required.
+
+Transport the complete lists to each seed by a permutation checked
+on the five blocks at the second root. The links, with their roots
+restored, share precisely the three blocks on $p,q$. Their union
+therefore fixes seventeen blocks. The numbers of ordered link choices
+are as follows. Different choices may describe equivalent partial
+coverings.
+\begin{center}
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+Type at $p$ & Type at $q$ & Representatives & Ordered choices\\
+\midrule
+1&1&14&14,737,464\\
+1&2&8&36,246,528\\
+2&1&8&36,246,528\\
+2&2&11&214,511,616\\
+\midrule
+\multicolumn{2}{@{}l}{Total}&41&301,742,136\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The seven remaining blocks}\label{remainder}
+Let $O$ be the twelve points other than $p,q$. All triples meeting
+a root are already covered, and no further block can meet either
+root. We describe the decision procedure used for each pair of links.
+
+\subsection{Residual demands}
+A state has $k$ blocks left to place on a set $A\subseteq O$ of
+active points. For distinct $x,y\in O$ write $G(x,y)$ for the set of
+points $z$ such that $xyz$ remains uncovered. Let $D(x)$ be a lower
+bound on the remaining degree of $x$. Initially $k=7$, $A=O$, and
+\[
+ D(x)=11-\lambda(p,x)-\lambda(q,x).
+\]
+Indeed, exactly one block through $x$ occurs in both rooted families.
+Placing a block deletes its triples from the uncovered set and reduces
+the demand of each of its points by one.
+
+At every node, any extension represented by the node must cover all
+remaining triples and meet all demands using $k$ blocks in $A$.
+To preserve this invariant we raise demands only by necessary
+inequalities or within an exhaustive case split. Set
+\[
+ L(x,y)=\ceil{\frac{|G(x,y)|}{4}},\qquad
+ D(x)\gets\max\left\{D(x),\ceil{\frac15
+                  \sum_{y\in O\setminus\{x\}}L(x,y)}\right\}.
+\]
+A block on a pair supplies at most four partners, and a block on $x$
+contains five pairs through $x$. Thus these bounds are necessary.
+Reject if $D(x)>k$, if a point outside $A$ has positive demand, or
+if $\sum_xD(x)>6k$. For $k>0$ we also need $|A|\geq6$. At $k=0$
+the demand tests suffice, since any missing triple induces positive
+pair and point demands.
+
+\clearpage
+\subsection{A component bound}
+Fix $x\in A$ and test the proposed degree $d=D(x)$. On $O\setminus
+\{x\}$ form a graph $H_x$ with edge $yz$ whenever $xyz$ is uncovered.
+There are $5d$ partner positions in the rows through $x$. After the
+pair minima have been reserved, the spare capacity is
+\[
+ s=5d-\sum_{y\ne x}L(x,y).
+\]
+In particular, at most $s$ vertices with $L(x,y)=1$ can occur more
+than once with $x$.
+
+\begin{lemma}\label{component}
+Let $S$ be a set of vertices that each occur exactly once with $x$
+in a completion. For every component $K$ of $H_x[S]$,
+\[
+ \left|K\cup\bigcup_{y\in K}G(x,y)\right|\leq5 .
+\]
+\end{lemma}
+\begin{proof}
+The unique row containing $y$ with $x$ must contain every point of
+$G(x,y)$. Adjacent vertices in $S$ must therefore use the same row.
+Connectivity gives a single row for $K$ and all its neighbors, with
+only five positions besides $x$.
+\end{proof}
+
+Start with $S=\{y:L(x,y)=1\}$. If a component violates
+Lemma~\ref{component}, at least one member of that component must
+occur more than once. Branch over every choice of a member to remove
+from $S$, spending one unit of $s$. Removed vertices still count
+as neighbors in $H_x$. If every branch exceeds the budget, no
+completion has degree $d$ at $x$, so we may raise $D(x)$ by one.
+Passing this test leaves feasibility undecided.
+
+\subsection{Exhaustive branching}
+Choose $x\in A$ with $D(x)=d\leq3$. Split extensions according as
+the remaining degree of $x$ is $d$ or at least $d+1$. In the latter
+branch increase $D(x)$ by one. The implementation halts with an
+error if a nonterminal state passes the capacity tests and has no
+eligible point. No such state occurred.
+
+For degree exactly $d$, introduce $d$ labeled rows through $x$.
+Assign each $y\in A\setminus\{x\}$ a subset $I_y$ of their indices.
+Try every assignment subject to
+\[
+ |I_y|\geq L(x,y),\qquad
+ I_y\cap I_z\ne\varnothing\quad(yz\in E(H_x)),\qquad
+ |\{y:i\in I_y\}|=5\quad(1\leq i\leq d).
+\]
+During assignment, discard a choice that overfills a row, misses
+an intersection with a previously assigned vertex, or uses more
+than $s$ positions beyond the minima. At the end require all spare
+positions to have been used. This fills every row. Every extension
+of degree $d$ induces one of these assignments by labeling its
+blocks through $x$.
+
+Place these rows, remove $x$ from $A$, and recurse with $k-d$ blocks.
+All residual obligations through $x$ have been met. The same rule
+works for $d=0$ with the empty row family. Each descent either removes
+a point or raises a demand, which is bounded by the capacity tests
+while $A$ and $k$ remain fixed. The search terminates. Allowing
+repeated rows in this procedure can only enlarge the search space.
+
+\clearpage
+\section{Computational verification}
+The direct search in \texttt{verify.cpp} applied Section~\ref{remainder}
+to all $301{,}742{,}136$ ordered choices and found no completion.
+This proves the lower bound in Theorem~\ref{main}.
+A staged implementation used the same degree bound of ten at each point
+in all 41 families. It also required every pair to reach multiplicity
+three. The counts below give the surviving choices and the number of
+families they represent.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test & Choices & Representatives\\
+\midrule
+Incidence bounds &49,797,267&39\\
+Component bound &978,816&27\\
+Local row assignments &35,976&15\\
+Recursive completion &0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+A third program branched on whole six-sets and excluded all $35{,}976$
+remaining choices. It depends on the earlier filters. The direct
+search starts with the full lists. All three share the mathematical
+reduction. The driver \texttt{reproduce.py} rebuilds the lists and
+orbits, checks the witness and repeats the searches. The proof depends
+on the programs and their execution.
+
+\appendix
+\section{A covering with 25 blocks}
+We subtract one from each label in the La Jolla construction~\cite{cover}.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+$(0,1,2,3,4,5)$ & $(0,1,2,3,6,7)$ & $(0,1,2,3,8,9)$\\
+$(0,1,2,3,10,11)$ & $(0,1,2,3,12,13)$ & $(0,2,4,6,8,10)$\\
+$(0,2,4,6,9,11)$ & $(0,2,4,7,12,13)$ & $(0,2,5,6,12,13)$\\
+$(0,2,5,7,8,10)$ & $(0,2,5,7,9,11)$ & $(0,2,8,11,12,13)$\\
+$(0,2,9,10,12,13)$ & $(1,4,5,6,7,12)$ & $(1,4,5,8,9,13)$\\
+$(1,4,5,10,11,13)$ & $(1,6,7,8,9,13)$ & $(1,6,7,10,11,13)$\\
+$(1,8,9,10,11,12)$ & $(3,4,6,8,10,13)$ & $(3,4,7,8,11,12)$\\
+$(3,4,7,9,10,12)$ & $(3,5,6,8,11,12)$ & $(3,5,6,9,10,12)$\\
+$(3,5,7,9,11,13)$\\
+\end{tabular}
+\end{center}
+Of the 364 triples, 284 occur once, 56 twice, 16 four times and
+8 five times. Thus the total multiplicity is
+$284+2\cdot56+4\cdot16+5\cdot8=500=25\binom63$.
+
+\paragraph{Disclosure.}
+OpenAI models developed the arguments and programs, ran the computational
+checks, reviewed the proof and drafted the manuscript.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{gkp}
+D.~M. Gordon, G. Kuperberg, and O. Patashnik,
+New constructions for covering designs,
+\href{https://doi.org/10.1002/jcd.3180030404}{\emph{J. Combin. Des.} \textbf{3} (1995), 269--284}.
+\bibitem{cover}
+D.~M. Gordon, La Jolla Covering Repository,
+\href{https://github.com/daniel-munro/leaps-in-bounds/blob/1e939febe3753070c219613f464ad75a5fa5431a/certificates/covering-design/covering-design-14-6-3-upper-25.yml}{Covering design for $(14,6,3)$ with 25 blocks},
+reproduced in D.~Munro, \emph{Leaps in Bounds}, December 17, 2026.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{leaps}
+D.~Munro, \emph{Leaps in Bounds},
+\href{https://leapsinbounds.org/constants/covering-design-14-6-3/}{Covering number $C(14,6,3)$},
+accessed December 27, 2026.
+\bibitem{other}
+junzhenl673-cloud and Dot (AI assistant),
+\href{https://github.com/junzhenl673-cloud/open-math-lean/commit/622558fc653a93cecb9b385c88e54f703b73bf23}{Twenty-five six-sets are necessary and sufficient to cover the triples of a fourteen-set},
+Lean source and proof, GitHub, revision \texttt{622558f}, December 23, 2026.
+\bibitem{links}
+A. Gippini Requeijo, Links of minimum degree and exact covering numbers,
+\href{https://arxiv.org/abs/2610.31696}{arXiv:2610.31696}, 2026.
+\bibitem{dm}
+Z.~Deane-Mayer, \href{https://github.com/zachmayer/covering-15-6-3/blob/1b45580a8dc3b4d2afa1baac8ba2142571f9f4fb/proof/PROOF.md}{$C(15,6,3)=31$},
+programs and proof, GitHub, revision \texttt{1b45580}, November 3, 2026.
+\end{thebibliography}
+\end{document}

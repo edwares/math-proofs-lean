@@ -38,6 +38,14 @@ Standalone proofs use separate Lake projects with pinned dependencies. Follow ea
 
 - [Counting](covering-designs/Counting/README.md): 38 previously known lower bounds, of which 25 matched upper witnesses at the historical checkpoint. Includes the 27 certificates from [#694](https://github.com/daniel-munro/leaps-in-bounds/pull/694) and C(15,8,4) ≥ 29 from [#712](https://github.com/daniel-munro/leaps-in-bounds/pull/712); the other ten are recorded separately.
 
+## Computational proofs
+
+**[The covering number C(14,6,3)](covering-designs/C1463/covering-14-6-3.pdf)** · Eric Dwares · December 27, 2026
+
+[Reproduction instructions](covering-designs/C1463/README.md) · [Programs, paper and reference log](covering-designs/C1463/covering-14-6-3-reproduction.zip) · [LaTeX source](covering-designs/C1463/covering-14-6-3-tex.zip) · [Archive checksums](covering-designs/C1463/SHA256SUMS)
+
+This independent computer-assisted proof uses Python and C++ to exclude all 41 families of possible 24-block coverings. The original private manuscript and verification suite were committed on December 20, 2026 (Git commit `c8bc141524f7d19b101650f397aad3b49aba9259`). On December 23, junzhenl673-cloud and Dot [published a separate Lean proof](https://github.com/junzhenl673-cloud/open-math-lean/commit/622558fc653a93cecb9b385c88e54f703b73bf23) of the same value. The 25-block construction comes from the La Jolla Covering Repository.
+
 ## Reusable libraries
 
 - [ResidualCapacity](libraries/ResidualCapacity/README.md): a reusable Lean library for recursive counting, two-catalogue exclusion and degree surplus, with [local replay evidence](libraries/ResidualCapacity/RELEASE.md).
